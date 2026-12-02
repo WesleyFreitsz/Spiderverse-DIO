@@ -3,69 +3,45 @@
 import { spidermanFont } from "@/fonts";
 import { IHeroData} from "@/interfaces/heroes";
 import HeroPicture from "../HeroPicture";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 
 interface IProps {
   heroes: IHeroData[];
 }
 
-export default function HeroesList({heroes}: IProps){
-  const heroesVariantHeight: {[x: string]: string} = {
-    'spider-man-616':  'h-[360px]',
-    'spider-woman-65': 'h-[300px]',
-    'spider-man-1610': 'h-[324px]',
-    'sp-dr-14512':     'h-[324px]',
-    'spider-ham-8311': 'h-[146px]',
-    'spider-man-90214':'h-[376px]',
-    'spider-man-928':  'h-[360px]',
-  }
+const heroHeights: Record<string, string> = {
+  "spider-man-616": "lg:h-[360px]",
+  "spider-woman-65": "lg:h-[300px]",
+  "spider-man-1610": "lg:h-[324px]",
+  "sp-dr-14512": "lg:h-[324px]",
+  "spider-ham-8311": "lg:h-[146px]",
+  "spider-man-90214": "lg:h-[376px]",
+  "spider-man-928": "lg:h-[360px]",
+};
+
+export default function HeroesList({ heroes }: IProps) {
+  const reduceMotion = useReducedMotion();
 
   return (
     <>
-      <motion.h1 className={`
-        ${spidermanFont.className}
-        text-[26vw]
-        m-0
-        hero-screen:text-[30rem]
-       `}
-       initial={{opacity: 0}}
-       animate={{opacity: 1}}
-       transition={{delay: 2, duration: 2}}
-       >Personagens</motion.h1>
-
-       <motion.section className="
-        flex justify-between items-end
-        max-w-[1920px-700px]
-        absolute
-        top-[30%]
-        md:top-[40%]
-        w-full
-        hero-screen:max-w-[calc(1920px-400px)]
-        hero-screen:top-1/2
-       "
-       initial={{ y: -100, opacity: 0 }}
-       animate={{ y: 0, opacity: 1 }}
-       transition={{ duration: 2 }}
-       >
-        {heroes && heroes.map(hero =>{
-          return <motion.div
-            className={`
-              cursor-pointer
-              relative
-              ${heroesVariantHeight[hero.id]}
-            `}
+      <h1 className={`${spidermanFont.className} text-[clamp(3rem,22vw,26rem)] leading-none`}>
+        Personagens
+      </h1>
+      <section aria-label="Personagens" className="grid w-full max-w-[1520px] grid-cols-3 items-end gap-2 px-4 pb-8 sm:grid-cols-4 lg:-mt-[9vw] lg:grid-cols-7">
+        {heroes.map((hero) => (
+          <motion.div
+            className={`h-32 min-w-0 sm:h-48 ${heroHeights[hero.id] ?? ""}`}
             key={hero.id}
-            whileHover={{ scale: 1.3 }}
-            whileTap={{ scale: 0.8 }}
-            transition={{ duration: 0.8 }}
+            whileHover={reduceMotion ? undefined : { scale: 1.12, zIndex: 1 }}
+            whileTap={reduceMotion ? undefined : { scale: 0.95 }}
           >
-            <Link href={`/hero/${hero.id}`}>
+            <Link className="block h-full rounded" href={`/hero/${hero.id}`}>
               <HeroPicture hero={hero} />
             </Link>
           </motion.div>
-        })}
-       </motion.section>
+        ))}
+      </section>
     </>
   )
 }

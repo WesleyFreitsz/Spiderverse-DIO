@@ -1,193 +1,200 @@
 "use client"
 
-import { useEffect, useMemo, useState} from "react";
-import { IHeroData } from "@/interfaces/heroes";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import type { PointerEvent } from "react";
+import type { IHeroData } from "@/interfaces/heroes";
 import HeroDetails from "../HeroDetails";
 import HeroPicture from "../HeroPicture";
-import { AnimatePresence, motion } from "framer-motion";
+import { animate, AnimatePresence, motion, useMotionValue, useReducedMotion } from "framer-motion";
 
-interface IProp {
+interface CarouselProps {
   heroes: IHeroData[];
-  activeId: string;
+  initialIndex: number;
 }
 
-enum enPosition {
+enum Position {
   FRONT = 0,
   MIDDLE = 1,
   BACK = 2,
 }
 
-export default function Carousel({heroes, activeId}: IProp){
-  const [visibleItems, setVisibleItems] = useState<IHeroData[]| null>(null);
-  const [activeIndex, setActiveIndex] = useState(heroes.findIndex((hero) => hero.id === activeId) - 1);
-  const [startInteractionPosition, setStartInteractionPosition] = useState<number>(0);
+const gestureThreshold = 40;
+const wheelPause = 180;
+const slideVariants = {
+  exit: (direction: number) => ({ x: `${-direction * 30}%`, opacity: 0 }),
+};
 
-  const transitionAudio = useMemo(()=> new Audio("/songs/transition.mp3"),[]);
-  const voicesAudio: Record<string, HTMLAudioElement> = useMemo(()=> ({
-    "spider-man-616": new Audio("/songs/spider-man-616.mp3"),
-    "spider-woman-65": new Audio("/songs/mulher-aranha-65.mp3"),
-    "spider-man-1610": new Audio("/songs/spider-man-1610.mp3"),
-    "sp-dr-14512": new Audio("/songs/sp-dr-14512.mp3"),
-    "spider-ham-8311": new Audio("/songs/spider-ham-8311.mp3"),
-    "spider-man-90214": new Audio("/songs/spider-man-90214.mp3"),
-    "spider-man-928": new Audio("/songs/spider-man-928.mp3"),
-  }),[])
+export default function Carousel({ heroes, initialIndex }: CarouselProps) {
+  const [{ activeIndex, direction }, setSelection] = useState({ activeIndex: initialIndex, direction: 1 });
+  const pointerStart = useRef<number | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const dragX = useMotionValue(0);
+  const reduceMotion = useReducedMotion();
+  const previousIndex = (activeIndex + heroes.length - 1) % heroes.length;
+  const nextIndex = (activeIndex + 1) % heroes.length;
+  const activeHero = heroes[activeIndex];
+  const visibleItems = [heroes[previousIndex], activeHero, heroes[nextIndex]];
 
-  useEffect(()=>{
-    if(!visibleItems) return;
-
-    transitionAudio.play();
-    const voiceAudio = voicesAudio[visibleItems[1].id];
-    if(voiceAudio) {
-      voiceAudio.volume = 1.0;
-      voiceAudio.muted = false;
-      voiceAudio.play();
-    }
-  },[visibleItems, transitionAudio, voicesAudio])
-
-  useEffect(()=> {
-    const items = [...heroes];
-    const indexInArrayScope = ((activeIndex % items.length) + items.length) % items.length;
-    const visibleItems = [...items, ...items].slice(indexInArrayScope, indexInArrayScope + 3);
-
-    setVisibleItems(visibleItems);
-  },[heroes, activeIndex]);
-
-  useEffect(()=>{
-    const htmlEl = document.querySelector("html");
-    if(!htmlEl || !visibleItems){
-      return;
-    }
-
-    const currentHeroId = visibleItems[1].id;
-    htmlEl.style.backgroundImage = `url("/spiders/${currentHeroId}-background.png")`;
-    htmlEl.classList.add("hero-page");
-
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.backgroundImage = `url("/spiders/${activeHero.id}-background.png")`;
     return () => {
-      htmlEl.classList.remove("hero-page");
+      root.style.removeProperty("background-image");
+    };
+  }, [activeHero.id]);
+
+  function changeHero(direction: number) {
+    const index = direction < 0 ? previousIndex : nextIndex;
+    setSelection({ activeIndex: index, direction });
+    window.history.replaceState(null, "", `/hero/${heroes[index].id}`);
+  }
+
+  const changeHeroFromWheel = useEffectEvent(changeHero);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    let lastWheelTime = -Infinity;
+    let distance = 0;
+    let didNavigate = false;
+
+    function handleWheel(event: WheelEvent) {
+      if (event.ctrlKey) return;
+
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      if (delta === 0) return;
+
+      event.preventDefault();
+      if (event.timeStamp - lastWheelTime >= wheelPause) {
+        distance = 0;
+        didNavigate = false;
+      }
+      lastWheelTime = event.timeStamp;
+      if (didNavigate) return;
+
+      distance += event.deltaMode === WheelEvent.DOM_DELTA_PIXEL ? delta : Math.sign(delta) * gestureThreshold;
+      if (Math.abs(distance) < gestureThreshold) return;
+
+      didNavigate = true;
+      changeHeroFromWheel(Math.sign(distance));
     }
 
-  },[visibleItems])
+    stage.addEventListener("wheel", handleWheel, { passive: false });
+    return () => stage.removeEventListener("wheel", handleWheel);
+  }, []);
 
-  const handleChangeActiveIndex = (newDirection: number) => {
-    setActiveIndex((prevActiveIndex) => prevActiveIndex + newDirection);
+  function resetDrag() {
+    if (pointerStart.current === null) return;
+    pointerStart.current = null;
+    animate(dragX, 0, { duration: reduceMotion ? 0 : 0.18 });
   }
 
-  const handleDragStart = (event: React.DragEvent<HTMLDivElement>) => {
-    setStartInteractionPosition(event.clientX);
+  function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragX.stop();
+    pointerStart.current = event.clientX;
   }
 
-  const handleDragEnd = (event: React.DragEvent<HTMLDivElement>) => {
-    if(!startInteractionPosition) return null;
-
-    const endInterationPosition =event.clientX;
-    const diffPosition = endInterationPosition - startInteractionPosition;
-    const newPosition = diffPosition > 0 ? -1 : 1;
-    handleChangeActiveIndex(newPosition);
+  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || pointerStart.current === null) return;
+    dragX.set((event.clientX - pointerStart.current) * 0.25);
   }
 
-  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    setStartInteractionPosition(event.touches[0].clientX);
+  function handlePointerUp(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || pointerStart.current === null) return;
+    const distance = event.clientX - pointerStart.current;
+    resetDrag();
+    if (Math.abs(distance) >= gestureThreshold) changeHero(-Math.sign(distance));
   }
 
-  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
-    if(!startInteractionPosition) return null;
-
-    const endInteractionPosition = event.changedTouches[0].clientX;
-    const diffPosition = endInteractionPosition - startInteractionPosition;
-    const newPosition = diffPosition > 0 ? -1 : 1;
-    handleChangeActiveIndex(newPosition);
-  }
-
-  if(!visibleItems) {return null;}
-
-  return(
-    <div className="flex flex-col md:flex-row mt-12 md:mt-0">
-      <div className="
-        position
-        flex-1
-        w-full
-        max-sm:left-[calc(50vw-315px)]
-        md:max-lg:left-[-35%]
-        lg:left-[-15%]
-        hero-screen:left-0
-        relative
-        "
-      >
+  return (
+    <main className="grid gap-6 px-4 py-8 sm:px-8 md:grid-cols-2 lg:gap-12">
+      <div className="min-w-0">
         <div
+          ref={stageRef}
           className="
-            cursor-grab
-            h-[300px]
-            md:h-[100vh]
-            lg:h-[130vh]
-            relative
-            active:cursor-grabbing
+            relative h-[min(64vw,320px)] overflow-hidden rounded md:h-[min(60vh,640px)]
+            cursor-grab touch-pan-y select-none active:cursor-grabbing
           "
-          onDragStart={handleDragStart}
-          onDragEnd={handleDragEnd}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
+          role="region"
+          aria-label="Carrossel de personagens"
+          aria-describedby="carousel-instructions"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            changeHero(event.key === "ArrowLeft" ? -1 : 1);
+          }}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={resetDrag}
+          onLostPointerCapture={resetDrag}
         >
-          <AnimatePresence mode="popLayout">
-            {visibleItems?.map((item, position) => (
-              <motion.div
-                key={item.id}
-                className="elements h-full left-0 absolute w-[280px] md:w-[500px]"
-                transition={{ duration: 0.8 }}
-                initial={{
-                  x: -1500,
-                  scale: 0.75,
-                }}
-                animate={{x: 0, ...getItemStyles(position)}}
-                exit={{
-                  x: 0,
-                  left: "-20%",
-                  opacity: 0,
-                  scale: 1,
-                }}
-              >
-                <HeroPicture hero={item} hasNewPosition={true} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
+          <motion.div className="pointer-events-none relative h-full" style={{ x: dragX }} aria-hidden="true">
+            <AnimatePresence initial={false} mode="popLayout" custom={direction}>
+              {visibleItems.map((item, position) => {
+                const styles = getItemStyles(position);
+                return (
+                  <motion.div
+                    key={item.id}
+                    className="absolute h-full w-3/5"
+                    transition={{ duration: reduceMotion ? 0 : 0.4 }}
+                    initial={{ ...styles, x: `${direction * 30}%`, opacity: 0 }}
+                    animate={{ ...styles, x: 0 }}
+                    exit="exit"
+                    variants={slideVariants}
+                  >
+                    <HeroPicture hero={item} hasNewPosition />
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
+          </motion.div>
         </div>
+        <p id="carousel-instructions" className="mt-2 text-center text-sm">
+          Arraste para os lados, role sobre as imagens ou use as setas do teclado.
+        </p>
       </div>
-      <motion.div
-        className="mt-0 lg:mt-12 relative flex-1 ml-8 md:ml-0"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 2 }}
-      >
-        <HeroDetails data={visibleItems[enPosition.MIDDLE]} />
-      </motion.div>
-    </div>
+      <div className="min-w-0 rounded bg-slate-950/75 p-4">
+        <HeroDetails data={activeHero} />
+      </div>
+      <p className="sr-only" aria-live="polite">{activeHero.name}, universo {activeHero.universe}</p>
+    </main>
   )
 }
 
-const getItemStyles = (position: enPosition) => {
-  if (position === enPosition.FRONT) {
+const getItemStyles = (position: Position) => {
+  if (position === Position.FRONT) {
     return {
+      left: "0%",
       filter: "blur(10px)",
-      scale: 1.2,
-      zIndex: 3,
+      scale: 0.9,
+      top: "0%",
+      opacity: 0.7,
+      zIndex: 2,
     };
   }
 
-  if (position === enPosition.MIDDLE) {
+  if (position === Position.MIDDLE) {
     return {
-      left: 300,
-      scale: 0.8,
-      top: "-10%",
-      zIndex: 2,
+      left: "20%",
+      filter: "blur(0px)",
+      scale: 1,
+      top: "0%",
+      opacity: 1,
+      zIndex: 3,
     };
   }
 
   return {
     filter: "blur(10px)",
     scale: 0.6,
-    left: 160,
+    left: "40%",
     opacity: 0.8,
     zIndex: 1,
-    top: "-20%",
+    top: "0%",
   };
 };

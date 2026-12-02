@@ -4,20 +4,18 @@ import Link from "next/link"
 
 export const metadata = {
   title: 'Spider-verse',
-  description: 'Criando um carrossel parallax do Aranhaverso com React, Next.js 13 e Framer Motion',
+  description: 'Explore os personagens do Aranhaverso em um carrossel parallax.',
 }
 
 export default function RootLayout({children}: { children: React.ReactNode}) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body className="
         text-white
         max-w-hero
-        overflow-scroll
-        lg:overflow-hidden
         relative
-        m-auto
-        h-[calc(100vh-3.5rem)]
+        mx-auto
+        min-h-dvh
         ">
         <header className="
           flex

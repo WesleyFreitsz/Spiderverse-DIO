@@ -30,12 +30,12 @@ export default function HeroPicture ({hero, hasNewPosition: hasPosition = false}
         h-full
         w-full
         object-contain
-        object-bottom
-        ${hasPosition && 'object-[center_right]' }
+        ${hasPosition ? 'object-center' : 'object-bottom'}
       `}
       src={heroesImage[hero.id] || ImageSpiderMan616}
-      alt={ `${hero.name} (Universo-${hero.universe})` || ""}
-      priority
+      alt={`${hero.name} (Universo-${hero.universe})`}
+      draggable={false}
+      sizes={hasPosition ? "(min-width: 768px) 30vw, 60vw" : "(min-width: 768px) 15vw, 33vw"}
     />
   )
 }

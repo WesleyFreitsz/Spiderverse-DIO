@@ -1,13 +1,8 @@
 import { IHeroData } from "@/interfaces/heroes";
-import { Quicksand } from "next/font/google";
-import localFont from 'next/font/local'
+import { quicksandFont, spidermanFont } from "@/fonts";
 import Image from "next/image";
 
-const quicksand = Quicksand({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-})
-const spidermanFont = localFont({ src: '../../fonts/spider-man.otf' })
+const birthdayFormat = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC" });
 
 interface IProps {
   data: IHeroData;
@@ -16,10 +11,10 @@ interface IProps {
 export default function HeroDetails({data}: IProps) {
   const {id, name, universe, details} = data;
   return(
-    <div className={quicksand.className}>
-      <h1 className={`text-[3.5rem] m-0 ${spidermanFont.className}`}>{name} (Universo-{universe})</h1>
+    <div className={quicksandFont.className}>
+      <h1 className={`text-4xl lg:text-[3.5rem] lg:leading-tight m-0 ${spidermanFont.className}`}>{name} (Universo-{universe})</h1>
       <div className="border-t border-solid border-white border-opacity-50
-        my-4 mx-0 py-4 px-0 w-[70%]
+        my-4 mx-0 py-4 px-0
       ">
         <h2 className="text-base uppercase font-bold">Informações</h2>
         <table>
@@ -30,7 +25,7 @@ export default function HeroDetails({data}: IProps) {
             </tr>
             <tr>
               <td className="font-normal pr-8">Data de Nascimento</td>
-              <td className="font-semibold pr-8">{new Date(details.birthday).toLocaleDateString("pt-BR")}</td>
+              <td className="font-semibold">{details.birthday ? birthdayFormat.format(new Date(details.birthday)) : "Não informada"}</td>
             </tr>
             <tr>
               <td className="font-normal pr-8">Terra Natal</td>
@@ -48,7 +43,7 @@ export default function HeroDetails({data}: IProps) {
         </table>
       </div>
       <div className="border-t border-solid border-white border-opacity-50
-        my-4 mx-0 py-4 px-0 w-[70%]"
+        my-4 mx-0 py-4 px-0"
       >
         <h2 className="text-base uppercase font-bold">Primeira Aparição</h2>
         <Image
