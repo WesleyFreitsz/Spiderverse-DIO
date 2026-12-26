@@ -39,7 +39,7 @@
   position: absolute;
   top: 2%;
   left: 2.5%;
-  max-width: 37%;
+  width: min-content;
   padding: 5px 9px 6px;
   border: 2px solid #1d1613;
   background: #ffe48a;
@@ -48,7 +48,10 @@
   font-weight: 700;
   line-height: 1.25;
   box-shadow: 2px 3px 0 rgb(20 14 10 / 45%);
-  animation: arrive 420ms 260ms var(--ease) both;
+}
+
+.caption span {
+  white-space: nowrap;
 }
 
 .page {
@@ -69,9 +72,13 @@
 .text {
   display: grid;
   align-content: space-between;
-  gap: 16px;
+  gap: 14px;
   height: 100%;
-  animation: arrive 420ms 260ms var(--ease) both;
+}
+
+:global([data-live][data-moved]) .text,
+:global([data-live][data-moved]) .caption {
+  animation: arrive 420ms 520ms var(--ease) both;
 }
 
 @keyframes arrive {
@@ -97,6 +104,7 @@
   position: relative;
   justify-self: start;
   max-width: 38ch;
+  margin-top: 14px;
   padding: 15px 24px 17px;
   border: 3px solid #1d1613;
   border-radius: 46px 40px 48px 38px / 38px 46px 36px 44px;
@@ -124,6 +132,12 @@
   width: 20px;
   height: 19px;
   background: #fffefb;
+}
+
+@media (max-width: 480px) {
+  .profile {
+    font-size: 1rem;
+  }
 }
 
 .profile div {
@@ -202,17 +216,30 @@
   }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .stage {
-    --sheet-width: clamp(440px, min((100svh - 214px) * 0.75, (100vw - 2 * var(--gutter)) / 2), 600px);
+    --sheet-width: clamp(474px, min((100svh - 214px) * 0.75, (100vw - 2 * var(--gutter)) / 2), 600px);
   }
 
   .spread {
     grid-template-columns: var(--sheet-width) var(--sheet-width);
   }
 
+  .art::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 26px;
+    background: linear-gradient(270deg, rgb(20 12 8 / 24%), transparent);
+    pointer-events: none;
+  }
+
   .page {
     padding: 30px 30px 26px 38px;
+  }
+
+  .balloon {
+    margin-top: 0;
   }
 
   .page::before {

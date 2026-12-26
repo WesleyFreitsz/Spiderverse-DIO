@@ -88,7 +88,7 @@ const EYE = 1500;
 const THICKNESS = 8;
 const LEAF_STEPS = 22;
 const COVER_STEP = 14;
-const LIFT_HEIGHT = 90;
+const LIFT_HEIGHT = 66;
 const FIGURE_HEIGHT = 66;
 const CLOSEUP_HEIGHT = 13;
 const TEAR_SECONDS = 0.72;
@@ -284,14 +284,14 @@ export function createDesk(canvas: HTMLCanvasElement, options: DeskOptions) {
 
   async function buildBook(id: HeroId): Promise<Book> {
     const edition = options.editions[id];
-    const [front, sheet] = await Promise.all([load(`/capas/${id}.webp`), load(`/paginas/${id}.webp`)]);
+    const front = await load(`/capas/${id}.webp`);
     const glint = { value: -1 };
     const leaf = leafGeometry();
     const paper = { color: edition.paper, map: grain, shadowSide: THREE.DoubleSide };
     const cover = new THREE.Mesh(leaf, coverMaterial(glint));
     cover.material.map = front;
     const blank = new THREE.MeshLambertMaterial({ ...paper, side: THREE.BackSide });
-    const printed = new THREE.MeshLambertMaterial({ map: sheet, side: THREE.BackSide, shadowSide: THREE.DoubleSide });
+    const printed = new THREE.MeshLambertMaterial({ side: THREE.BackSide, shadowSide: THREE.DoubleSide });
     const inside = new THREE.Mesh(leaf, printed);
     const block = new THREE.Mesh(blockShape, new THREE.MeshLambertMaterial(paper));
     const staples = [0.24, 0.76].map(() => new THREE.Mesh(stapleShape, steel));
@@ -315,6 +315,12 @@ export function createDesk(canvas: HTMLCanvasElement, options: DeskOptions) {
     shelf.set(id, known);
     known.catch(() => shelf.delete(id));
     return known;
+  }
+
+  async function printSheet({ id, printed }: Book) {
+    if (printed.map) return;
+    printed.map = await load(`/paginas/${id}.webp`);
+    printed.needsUpdate = true;
   }
 
   function centered([center, top, height]: readonly number[], aspect: number, ratio: number) {
@@ -570,6 +576,7 @@ export function createDesk(canvas: HTMLCanvasElement, options: DeskOptions) {
     arrangement = next;
     const wanted = [...next.covers.map(({ id }) => id), ...(next.spread ? [next.spread.id] : [])];
     for (const book of await Promise.all(wanted.map(fetchBook))) books.set(book.id, book);
+    if (next.spread) await printSheet(books.get(next.spread.id)!);
     if (disposed || arrangement !== next) return;
 
     const torn = previous !== null && next.spread !== null && previous.id !== next.spread.id && books.get(previous.id)?.placed;
@@ -695,7 +702,7 @@ export function createDesk(canvas: HTMLCanvasElement, options: DeskOptions) {
       }
     },
     warm(id: HeroId) {
-      loader.load(`/arte/${id}.webp`, (texture) => texture.dispose());
+      for (const folder of ['arte', 'paginas']) new Image().src = `/${folder}/${id}.webp`;
     },
     point(x: number, y: number) {
       if (!options.still) Object.assign(pointer, { x, y });

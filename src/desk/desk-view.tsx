@@ -65,6 +65,7 @@ export function DeskView({ children }: { children: ReactNode }) {
         desk.arrange(next).then(() => {
           if (signal.aborted) return;
           goLive();
+          schedule();
           for (const { dataset } of element.querySelectorAll<HTMLElement>('[data-warm]')) desk.warm(dataset.warm as HeroId);
         }, goFlat);
       };
@@ -77,7 +78,12 @@ export function DeskView({ children }: { children: ReactNode }) {
         schedule();
       });
       resizing.observe(element);
-      const changing = new MutationObserver(schedule);
+      const openPage = () => element.querySelector('[data-page]');
+      const firstPage = openPage();
+      const changing = new MutationObserver(() => {
+        if (openPage() !== firstPage) element.toggleAttribute('data-moved', true);
+        schedule();
+      });
       changing.observe(element, { childList: true, subtree: true });
       const watching = new IntersectionObserver(([entry]) => desk.run(entry.isIntersecting));
       watching.observe(element);

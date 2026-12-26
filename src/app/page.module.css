@@ -89,7 +89,7 @@
   }
 
   .pile li:nth-child(n + 5) {
-    margin-top: -7%;
+    margin-top: -14%;
   }
 
   .pile li:nth-child(5) {
@@ -99,7 +99,11 @@
   .pile li:last-child {
     grid-column: span 2;
     width: auto;
-    margin: -7% -6% 0;
+    margin: -14% -6% 0;
+  }
+
+  .region {
+    padding-right: 2.6%;
   }
 
   .tools {
@@ -128,7 +132,7 @@
     align-items: center;
     gap: 0 clamp(20px, 2.6vw, 44px);
     min-height: min(calc(100svh - 76px), 900px);
-    padding-top: 0;
+    padding-block: 0 40px;
   }
 
   .intro h1 {

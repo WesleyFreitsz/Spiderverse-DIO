@@ -46,7 +46,7 @@ export default async function HeroPage({ params }: PageProps<'/heroi/[id]'>) {
               fetchPriority="high"
               unoptimized
             />
-            <p className={styles.caption}>Enquanto isso, na Terra-{hero.earth}</p>
+            <p className={styles.caption}>Enquanto isso, na <span>Terra-{hero.earth}</span></p>
           </div>
           <div className={styles.page} data-page>
             <div className={styles.text}>

@@ -41,7 +41,7 @@ export const heroes: readonly Hero[] = [
       label: 'Retícula de quatro cores, fora de registro',
       hint: 'Mexa o ponteiro: as chapas de cor escorregam.',
     },
-    colors: { paper: '#f1e6cf', ink: '#1d1613', accent: '#c81e1e', onAccent: '#ffffff' },
+    colors: { paper: '#f1e6cf', ink: '#1d1613', accent: '#b01414', onAccent: '#ffffff' },
   },
   {
     id: 'spider-woman-65',
@@ -77,7 +77,7 @@ export const heroes: readonly Hero[] = [
       label: 'Spray e lambe-lambe',
       hint: 'Mexa o ponteiro: o estêncil sai do lugar.',
     },
-    colors: { paper: '#ddd3c2', ink: '#17131c', accent: '#b3122f', onAccent: '#ffffff' },
+    colors: { paper: '#ddd3c2', ink: '#17131c', accent: '#980d26', onAccent: '#ffffff' },
   },
   {
     id: 'sp-dr-14512',
