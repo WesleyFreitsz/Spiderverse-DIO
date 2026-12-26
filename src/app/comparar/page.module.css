@@ -27,7 +27,6 @@
 
 .pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 12px;
   transition: opacity 200ms var(--ease);
 }
@@ -92,12 +91,39 @@
   box-shadow: 3px 4px 0 rgb(29 22 19 / 40%);
 }
 
+@media (max-width: 559px) {
+  .sheet tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 8px 0;
+    border-bottom: 2px dotted rgb(29 22 19 / 38%);
+  }
+
+  .sheet td,
+  .sheet th {
+    width: auto;
+    padding: 2px 6px;
+    border: 0;
+  }
+
+  .sheet tbody th {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 560px) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 @media (min-width: 960px) {
   .stage {
-    grid-template-columns: minmax(0, 250px) minmax(0, 620px) minmax(0, 250px);
+    grid-template-columns: minmax(0, min(250px, 18vw)) minmax(0, 620px) minmax(0, min(250px, 18vw));
     justify-content: center;
     align-items: center;
-    gap: 10px clamp(28px, 4vw, 62px);
+    gap: 28px clamp(28px, 4vw, 62px);
   }
 
   .stage h1 {

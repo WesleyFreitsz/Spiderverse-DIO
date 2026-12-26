@@ -76,11 +76,12 @@
 }
 
 .result .sheet {
+  container-type: inline-size;
   align-self: center;
 }
 
 .result h1 {
-  font-size: clamp(3.4rem, 15vw, 7.4rem);
+  font-size: min(19.5cqi, 7.4rem);
   line-height: 0.88;
 }
 

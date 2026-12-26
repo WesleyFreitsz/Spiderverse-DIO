@@ -29,7 +29,7 @@ export default async function ComparePage({ searchParams }: PageProps<'/comparar
       <div className={styles.second}><Cover key={right.id} hero={right} turn={3} /></div>
       <section className={`sheet ${styles.sheet}`} aria-label="Comparação">
         <PairForm left={left.id} right={right.id} />
-        <table>
+        <table role="table">
           <thead className="hidden">
             <tr>
               <th scope="col">{left.person}</th>
@@ -37,12 +37,12 @@ export default async function ComparePage({ searchParams }: PageProps<'/comparar
               <th scope="col">{right.person}</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {leftRows.map(({ label, value }, index) => (
-              <tr key={label}>
-                <td>{value}</td>
-                <th scope="row">{label}</th>
-                <td>{rightRows[index].value}</td>
+              <tr key={label} role="row">
+                <td role="cell">{value}</td>
+                <th scope="row" role="rowheader">{label}</th>
+                <td role="cell">{rightRows[index].value}</td>
               </tr>
             ))}
           </tbody>
