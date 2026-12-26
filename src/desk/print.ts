@@ -233,7 +233,7 @@ vec4 figure(vec2 uv) {
   color = mix(color, vec3(0.1, 0.66, 0.9), step(0.4, chroma + (speck - 0.5) * 0.3) * step(key.r + 0.2, key.b));
   float body = step(0.5, key.a);
   float mist = swollen(uv, 15.0) * 0.45 + swollen(uv, 30.0) * 0.16;
-  float spray = step(speck, mist) * (1.0 - body);
+  float spray = step(speck, mist) * step(0.01, mist) * (1.0 - body);
   vec3 halo = vec3(0.98, 0.96, 0.9);
   float redEdge = step(0.5, red.a) * (1.0 - body);
   float blueEdge = step(0.5, blue.a) * (1.0 - body);
