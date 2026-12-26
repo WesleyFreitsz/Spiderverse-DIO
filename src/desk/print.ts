@@ -105,9 +105,9 @@ vec3 plate(vec2 uv) {
 vec4 figure(vec2 uv) {
   vec2 p = units(uv);
   vec4 key = sheet(uv);
-  vec4 c = sheet(uv + shift(vec2(4.5, -2.0) + slip * vec2(13.0, 7.0)));
-  vec4 m = sheet(uv + shift(vec2(-4.0, 2.5) - slip * vec2(12.0, 6.0)));
-  vec4 y = sheet(uv + shift(vec2(1.0, 4.5) + slip * vec2(-6.0, 12.0)));
+  vec4 c = sheet(uv + shift(vec2(4.5, -2.0) + slip * vec2(8.0, 4.0)));
+  vec4 m = sheet(uv + shift(vec2(-4.0, 2.5) - slip * vec2(7.0, 4.0)));
+  vec4 y = sheet(uv + shift(vec2(1.0, 4.5) + slip * vec2(-4.0, 7.0)));
   float cyan = (1.0 - pow(c.r, 0.8)) * c.a;
   float magenta = (1.0 - pow(m.g, 0.8)) * m.a;
   float yellow = (1.0 - pow(y.b, 0.8)) * y.a;
