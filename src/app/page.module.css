@@ -1,0 +1,161 @@
+.table {
+  position: relative;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 12px var(--gutter) 64px;
+}
+
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+
+.intro h1 {
+  font-size: clamp(2.7rem, 14.4vw, 6.2rem);
+  line-height: 0.92;
+  text-shadow:
+    1px 1px 0 var(--night),
+    2px 2px 0 var(--night),
+    3px 3px 0 var(--night),
+    4px 4px 0 var(--night),
+    5px 5px 0 var(--night),
+    14px 18px 22px rgb(3 20 16 / 45%);
+}
+
+.intro h1 span {
+  display: block;
+}
+
+.intro h1 span:last-child {
+  color: var(--yellow);
+}
+
+.intro p {
+  max-width: 40ch;
+  font-size: 1.125rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.region {
+  position: relative;
+  margin-top: 40px;
+}
+
+.pile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.pile li {
+  margin: 0 -3% -5%;
+}
+
+.pile li:nth-child(even) {
+  margin-top: 9%;
+  margin-bottom: -14%;
+}
+
+.pile li:last-child {
+  grid-column: 1 / -1;
+  width: 53%;
+  margin: 2% auto 0;
+}
+
+.tools {
+  display: none;
+}
+
+.tools span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
+@media (min-width: 768px) {
+  .pile {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .pile li,
+  .pile li:nth-child(even) {
+    grid-column: span 2;
+    margin: 0 -6%;
+  }
+
+  .pile li:nth-child(n + 5) {
+    margin-top: -7%;
+  }
+
+  .pile li:nth-child(5) {
+    grid-column: 2 / span 2;
+  }
+
+  .pile li:last-child {
+    grid-column: span 2;
+    width: auto;
+    margin: -7% -6% 0;
+  }
+
+  .tools {
+    display: block;
+  }
+
+  .tools span:nth-child(1) {
+    bottom: 21%;
+    left: 4.5%;
+  }
+
+  .tools span:nth-child(2) {
+    right: 5%;
+    bottom: 20%;
+  }
+
+  .tools span:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .table {
+    display: grid;
+    grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+    align-items: center;
+    gap: 0 clamp(20px, 2.6vw, 44px);
+    min-height: min(calc(100svh - 76px), 900px);
+    padding-top: 0;
+  }
+
+  .intro h1 {
+    font-size: clamp(3.6rem, 6.5vw, 6.2rem);
+    line-height: 0.88;
+  }
+
+  .region {
+    margin-top: 22px;
+  }
+}
+
+@media (min-width: 1200px) and (min-height: 860px) {
+  .intro {
+    align-self: start;
+    padding-top: 48px;
+  }
+
+  .tools span:nth-child(3) {
+    display: block;
+    bottom: 11%;
+    left: -43%;
+  }
+
+  .tools span:nth-child(4) {
+    display: block;
+    bottom: 7%;
+    left: -22%;
+  }
+}

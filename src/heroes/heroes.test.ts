@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { findHero, heroes, neighbours, pickPair, profile, swipeStep, verdict, type Hero } from './heroes.ts';
 
@@ -49,8 +49,10 @@ test('verdict states the gap without float noise', () => {
   );
 });
 
-test('every edition has its files', () => {
-  for (const { id } of heroes) {
+test('every edition has its files and the same print in the layout', () => {
+  const layout = JSON.parse(readFileSync('src/desk/layout.json', 'utf8'));
+  for (const { id, print } of heroes) {
+    assert.equal(layout.heroes[id].kind, print.kind);
     for (const file of [`arte/${id}.webp`, `capas/${id}.webp`, `paginas/${id}.webp`, `estreias/${id}.webp`, `previa/${id}.jpg`, `vozes/${id}.mp3`]) {
       assert.ok(existsSync(`public/${file}`), file);
     }

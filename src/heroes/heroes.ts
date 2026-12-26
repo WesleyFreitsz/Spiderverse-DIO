@@ -18,7 +18,7 @@ export interface Hero {
   homeland: string;
   height: number;
   weight: number;
-  story: string;
+  speech: string;
   debut: { title: string; year: number; note?: string };
   print: { kind: PrintKind; label: string; hint: string };
   colors: { paper: string; ink: string; accent: string; onAccent: string };
@@ -34,7 +34,7 @@ export const heroes: readonly Hero[] = [
     homeland: 'Queens, Nova York',
     height: 1.78,
     weight: 75.75,
-    story: 'Mais de vinte anos de uniforme, um divórcio e muita pizza. Virou professor do Miles sem querer.',
+    speech: 'Mais de vinte anos de uniforme, um divórcio e muita pizza. Virei professor do Miles sem querer.',
     debut: { title: 'Amazing Fantasy nº 15', year: 1962 },
     print: {
       kind: 'reticula',
@@ -52,7 +52,7 @@ export const heroes: readonly Hero[] = [
     homeland: 'Manhattan, Nova York',
     height: 1.65,
     weight: 56.7,
-    story: 'Aqui a aranha picou a Gwen. Ela toca bateria numa banda e perdeu o Peter, o melhor amigo.',
+    speech: 'Na minha dimensão, quem levou a picada fui eu. Toco bateria e sinto falta do Peter, meu melhor amigo.',
     debut: { title: 'Edge of Spider-Verse nº 2', year: 2014 },
     print: {
       kind: 'aquarela',
@@ -70,7 +70,7 @@ export const heroes: readonly Hero[] = [
     homeland: 'Brooklyn, Nova York',
     height: 1.73,
     weight: 72.5,
-    story: 'Estudante do Brooklyn que grafita escondido. Fica invisível e dá choque com a palma da mão.',
+    speech: 'Estudo no Brooklyn e grafito escondido. Também fico invisível e dou choque com a palma da mão.',
     debut: { title: 'Ultimate Fallout nº 4', year: 2011 },
     print: {
       kind: 'lambe',
@@ -88,7 +88,7 @@ export const heroes: readonly Hero[] = [
     homeland: 'Nova York',
     height: 1.5,
     weight: 47.6,
-    story: 'Pilota o robô que era do pai. Quem ajuda por dentro é uma aranha radioativa, ligada à mente dela.',
+    speech: 'Piloto o robô que era do meu pai. Quem ajuda lá dentro é uma aranha radioativa, ligada à minha mente.',
     debut: { title: 'Edge of Spider-Verse nº 5', year: 2014 },
     print: {
       kind: 'anime',
@@ -106,7 +106,7 @@ export const heroes: readonly Hero[] = [
     homeland: 'Queens, Nova York',
     height: 1.57,
     weight: 43.9,
-    story: 'Era uma aranha até levar a mordida de uma porca radioativa. Carrega uma marreta no bolso.',
+    speech: 'Eu era uma aranha até levar a mordida de uma porca radioativa. A marreta? Fica no bolso.',
     debut: { title: 'Marvel Tails nº 1', year: 1983, note: 'Capa de uma reedição' },
     print: {
       kind: 'chapada',
@@ -124,7 +124,7 @@ export const heroes: readonly Hero[] = [
     homeland: 'Queens, Nova York',
     height: 1.78,
     weight: 79,
-    story: 'Detetive de sobretudo numa Nova York dos anos 30. No mundo dele não existe cor. Vento, sim, até dentro de casa.',
+    speech: 'Sou detetive numa Nova York dos anos 30. Aqui não existe cor. Vento, sim, até dentro de casa.',
     debut: { title: 'Spider-Man Noir nº 1', year: 2009 },
     print: {
       kind: 'nanquim',
@@ -142,7 +142,7 @@ export const heroes: readonly Hero[] = [
     homeland: 'Nueva York',
     height: 1.78,
     weight: 77.1,
-    story: 'Geneticista de 2099. Montou a Sociedade-Aranha para vigiar todas as dimensões e quase nunca sorri.',
+    speech: 'Sou geneticista, de 2099. Montei a Sociedade-Aranha para vigiar todas as dimensões. Não, isto não é um sorriso.',
     debut: { title: 'Spider-Man 2099 nº 1', year: 1992 },
     print: {
       kind: 'planta',
