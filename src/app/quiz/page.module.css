@@ -1,0 +1,135 @@
+.stage {
+  display: grid;
+  gap: 38px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px var(--gutter) 64px;
+}
+
+.stage > h1 {
+  max-width: 13ch;
+  font-size: clamp(2.8rem, 9vw, 5.6rem);
+  text-shadow: 1px 1px 0 var(--night), 2px 2px 0 var(--night), 3px 3px 0 var(--night), 4px 4px 0 var(--night), 5px 5px 0 var(--night);
+}
+
+.sheet h2 {
+  min-height: 2em;
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
+}
+
+.step {
+  margin-bottom: 6px;
+  color: #a3271c;
+  font-weight: 700;
+}
+
+.sheet ul {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.option {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 18px;
+  border: 3px solid var(--print-ink);
+  border-radius: 9px 6px 10px 7px;
+  background: #fffefb;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  box-shadow: 4px 5px 0 var(--print-ink);
+  transition: transform 140ms var(--ease);
+}
+
+.option:hover:not(:disabled) {
+  background: var(--yellow);
+}
+
+.option:active:not(:disabled) {
+  transform: translate(4px, 5px);
+  box-shadow: none;
+}
+
+.option:disabled {
+  background: #e9e1cf;
+  color: #4d443d;
+  cursor: default;
+}
+
+.option:focus-visible,
+.back :focus-visible,
+.actions :focus-visible {
+  outline-color: #a3271c;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: 26px;
+}
+
+.pile {
+  display: none;
+}
+
+.result .sheet {
+  container-type: inline-size;
+  align-self: center;
+}
+
+.result h1 {
+  font-size: min(19.5cqi, 7.4rem);
+  line-height: 0.88;
+}
+
+.result .sheet p {
+  margin-top: 14px;
+  font-size: 1.125rem;
+}
+
+.result .lead {
+  color: #a3271c;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.prize {
+  width: min(78%, 300px);
+  margin: 0 auto;
+}
+
+@media (min-width: 960px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    align-content: center;
+    gap: 34px clamp(50px, 8vw, 120px);
+    min-height: min(calc(100svh - 76px), 860px);
+  }
+
+  .stage > h1 {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+
+  .pile {
+    display: grid;
+    align-self: center;
+  }
+
+  .pile span {
+    grid-area: 1 / 1;
+  }
+
+  .prize {
+    width: 100%;
+  }
+}

@@ -1,0 +1,145 @@
+.stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 6vw;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 8px var(--gutter) 64px;
+}
+
+.stage h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(2.8rem, 9vw, 5.2rem);
+  text-shadow: 1px 1px 0 var(--night), 2px 2px 0 var(--night), 3px 3px 0 var(--night), 4px 4px 0 var(--night), 5px 5px 0 var(--night);
+}
+
+.first,
+.second {
+  width: 100%;
+  max-width: 270px;
+  justify-self: center;
+}
+
+.sheet {
+  grid-column: 1 / -1;
+  margin-top: 26px;
+}
+
+.pair {
+  display: grid;
+  gap: 12px;
+  transition: opacity 200ms var(--ease);
+}
+
+.pair[aria-busy='true'] {
+  opacity: 0.55;
+}
+
+.pair select {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 34px 0 12px;
+  border: 3px solid var(--print-ink);
+  border-radius: 9px 7px 10px 6px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1613' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") right 10px center / 16px no-repeat,
+    var(--yellow);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  appearance: none;
+  box-shadow: 3px 4px 0 var(--print-ink);
+  cursor: pointer;
+}
+
+.pair select:focus-visible {
+  outline-color: #a3271c;
+}
+
+.sheet table {
+  width: 100%;
+  margin-top: 22px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.sheet td,
+.sheet th {
+  padding: 11px 4px;
+  border-bottom: 2px dotted rgb(29 22 19 / 38%);
+  font-size: 1rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.sheet td {
+  width: 36%;
+}
+
+.sheet tbody th {
+  color: #a3271c;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.verdict {
+  margin-top: 22px;
+  padding: 12px 16px;
+  border: 2px solid var(--print-ink);
+  background: #ffe48a;
+  font-weight: 700;
+  box-shadow: 3px 4px 0 rgb(29 22 19 / 40%);
+}
+
+@media (max-width: 559px) {
+  .sheet tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 8px 0;
+    border-bottom: 2px dotted rgb(29 22 19 / 38%);
+  }
+
+  .sheet td,
+  .sheet th {
+    width: auto;
+    padding: 2px 6px;
+    border: 0;
+  }
+
+  .sheet tbody th {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 560px) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .stage {
+    grid-template-columns: minmax(0, min(250px, 18vw)) minmax(0, 620px) minmax(0, min(250px, 18vw));
+    justify-content: center;
+    align-items: center;
+    gap: 28px clamp(28px, 4vw, 62px);
+  }
+
+  .stage h1 {
+    grid-column: 2;
+    text-align: center;
+  }
+
+  .first {
+    grid-area: 2 / 1;
+  }
+
+  .second {
+    grid-area: 2 / 3;
+  }
+
+  .sheet {
+    grid-area: 2 / 2;
+  }
+}
